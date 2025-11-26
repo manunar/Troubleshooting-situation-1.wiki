@@ -264,15 +264,6 @@ Le serveur DNS resolver était configuré pour n'accepter les requêtes récursi
 ### Solution appliquée
 Correction de la directive `allow-recursion` dans `/etc/bind/named.conf` du serveur resolver pour autoriser le réseau correct : **192.168.0.0/24**
 
-### Leçons apprises
-1. Toujours vérifier que les services DNS sont bien démarrés avant de débugger la configuration
-2. Vérifier que les directives `allow-recursion`, `allow-query` correspondent au réseau réel des clients
-3. Utiliser une approche méthodique : tester d'abord la connectivité réseau, puis les services, puis les configurations
-4. Distinguer les tests DNS directs (vers un serveur spécifique) des tests via la configuration système
-
-### Points de vigilance
-- Les erreurs "network unreachable" liées à IPv6 dans les logs ne sont pas critiques dans un environnement IPv4 uniquement
-- Le cache DNS peut retenir des réponses NXDOMAIN : il peut être nécessaire de redémarrer les services DNS ou vider les caches après correction
 
 ---
 
