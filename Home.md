@@ -1,7 +1,6 @@
 # Rapport de Troubleshooting DNS - Situation 1
 
 **Nom:** Emmanuel Narcisi  
-**Matricule:** HE202422
 **Date de publication:** 26 novembre 2025  
 **Exercice:** Situation 1  
 
