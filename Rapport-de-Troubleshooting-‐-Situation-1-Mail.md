@@ -1,4 +1,7 @@
 # Rapport de Troubleshooting - Situation 1
+
+**Auteur :** Emmanuel Narcisi  
+**Date :** 14 janvier 2025
 ## Problème d'envoi d'emails
 
 ---
@@ -6,12 +9,16 @@
 ## 1. Description du problème
 
 ### Énoncé du labo
-![Énoncé du labo - Exercices de troubleshooting Mail]()
-*Capture de l'énoncé du laboratoire*
+
+<img width="1507" height="634" alt="image" src="https://github.com/user-attachments/assets/e2163cc7-5e8a-45a9-bab4-f6079a5c6f15" />
+ Énoncé du labo - Exercices de troubleshooting Mail
+
+
 
 ### Topologie réseau
-![Topologie réseau woodytoys.lab]()
-*Schéma du réseau avec les serveurs (DHCP .1, DNS .2, SOA .3, WWW .4, Mail .5) et les clients*
+<img width="1568" height="765" alt="image" src="https://github.com/user-attachments/assets/6dd668f1-d219-478a-b475-6b883fb05966" /> Topologie réseau woodytoys.lab
+
+
 
 ### Symptômes observés
 
@@ -54,8 +61,9 @@ postfix start
 dovecot
 ```
 
-![Démarrage des services mail]()
-*Capture montrant le démarrage réussi de Postfix et Dovecot*
+<img width="1147" height="681" alt="image" src="https://github.com/user-attachments/assets/18de449a-5a69-4f27-b19e-628930769090" /> Démarrage des services mail
+
+
 
 **Résultat :** Tous les services démarrent correctement, pas d'erreur critique visible.
 
@@ -80,13 +88,10 @@ set realname = "Root Directeur"
 ```bash
 export EDITOR=nano
 mutt
-# m pour nouveau message
-# Destinataire : toto@woodytoys.lab
-# Subject : test
 ```
 
-![Erreur SMTP lors de l'envoi]()
-*Capture montrant l'erreur "SMTP session failed: 502 5.5.1 Error: command not implemented"*
+<img width="850" height="662" alt="image" src="https://github.com/user-attachments/assets/5bf8ba32-a82c-4fc2-96f0-280a2058692f" /> Erreur SMTP lors de l'envoi
+
 
 **Observation :** L'erreur évolue d'une erreur 127 vers une erreur SMTP 502, ce qui indique que la connexion au serveur SMTP fonctionne, mais qu'une commande est rejetée.
 
@@ -117,8 +122,9 @@ Jan 14 22:20:20 mail postfix/smtpd[885]: disconnect from unknown[192.168.0.10] e
 nano /etc/postfix/main.cf
 ```
 
-![Configuration Postfix erronée]()
-*Capture montrant la ligne `mynetworks = 182.168.0.0/24` dans main.cf*
+<img width="829" height="579" alt="image" src="https://github.com/user-attachments/assets/107a1f0d-8cdb-45e9-a582-0313ae13f15d" /> Configuration Postfix erronée
+
+
 
 **ERREUR IDENTIFIÉE :**
 ```
@@ -144,10 +150,10 @@ nano /etc/postfix/main.cf
 
 **Correction de la ligne mynetworks :**
 ```
-# AVANT (incorrect)
+AVANT (incorrect) :
 mynetworks = 182.168.0.0/24 127.0.0.0/8 [::1]/128
 
-# APRÈS (correct)
+APRÈS (correct) :
 mynetworks = 192.168.0.0/24 127.0.0.0/8 [::1]/128
 ```
 
@@ -155,9 +161,6 @@ mynetworks = 192.168.0.0/24 127.0.0.0/8 [::1]/128
 ```bash
 postfix reload
 ```
-
-![Rechargement de Postfix]()
-*Capture montrant le rechargement réussi : "refreshing the Postfix mail system"*
 
 ---
 
@@ -190,17 +193,13 @@ Les paramètres `ssl_starttls = no` et `ssl_force_tls = no` forcent mutt à util
 **Commande :**
 ```bash
 mutt
-# m pour nouveau message
-# To: toto@woodytoys.lab
-# Subject: test wireshark
-# Corps : test email
-# y pour envoyer
 ```
 
-![Envoi réussi]()
+<img width="838" height="616" alt="image" src="https://github.com/user-attachments/assets/9d91ee12-660d-4565-8bac-fb3c531108ac" /> Envoi réussi
+
 *Capture montrant "Mail sent." - succès de l'envoi*
 
-**Résultat :** ✅ "Mail sent." - L'email a été envoyé avec succès !
+**Résultat : "Mail sent." - L'email a été envoyé avec succès !
 
 ---
 
@@ -210,8 +209,9 @@ mutt
 
 **Filtre appliqué :** `smtp` ou `tcp.port == 25`
 
-![Capture Wireshark de la transaction SMTP]()
-*Capture Wireshark montrant la conversation SMTP complète*
+<img width="1568" height="692" alt="image" src="https://github.com/user-attachments/assets/c107b59c-5667-4046-8187-d62de81e69d1" /> Capture Wireshark de la transaction SMTP
+
+
 
 **Analyse de la conversation SMTP :**
 
@@ -249,7 +249,7 @@ mutt
 
 ### Résultat final
 
-**✅ PROBLÈME RÉSOLU**
+PROBLÈME RÉSOLU
 
 - Les utilisateurs peuvent désormais envoyer et recevoir des emails sans erreur
 - La transaction SMTP fonctionne correctement comme confirmé par la capture Wireshark
@@ -286,11 +286,9 @@ Pour éviter ce type de problème à l'avenir :
 7. **Validation** : Test fonctionnel et capture réseau pour confirmer la résolution
 
 ### Utilisation de l'IA
-- Assistance ponctuelle pour le débogage de commandes qui ne s'exécutaient pas correctement
+- Assistance pour le débogage de commandes qui ne s'exécutaient pas correctement
 - Aide à la compréhension de certains messages d'erreur
 
 ---
 
 **Date du troubleshooting :** 14 janvier 2025  
-**Durée de résolution :** ~30 minutes  
-**Statut :** ✅ RÉSOLU
